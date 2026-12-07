@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.png" alt="bh-radar — Autonomous Broadband (0.3–150 keV) AstroSat Compact-Object Spectral-Timing Engine" width="100%">
+  <img src="assets/banner.svg" alt="bh-radar — Autonomous Broadband (0.3–150 keV) AstroSat Compact-Object Spectral-Timing Engine" width="100%">
 </p>
 
 <h1 align="center"><code>bh-radar</code></h1>
