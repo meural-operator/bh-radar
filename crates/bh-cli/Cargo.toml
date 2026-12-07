@@ -1,0 +1,25 @@
+[package]
+name = "bh-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme.workspace = true
+description = "BH-Radar CLI for autonomous broadband (0.3-150 keV) AstroSat black hole and compact-object spectral-timing analysis"
+keywords.workspace = true
+categories.workspace = true
+
+[[bin]]
+name = "bh-radar"
+path = "src/main.rs"
+
+[dependencies]
+bh-core.workspace = true
+anyhow.workspace = true
+clap.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true

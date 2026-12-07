@@ -1,0 +1,29 @@
+# Rust build artifacts
+target/
+
+# Datasets, local caches, results, and toolchains
+data/
+results/
+.tmp/
+.cache/
+.toolchain/
+verification/reports/
+**/__pycache__/
+*.pyc
+
+# FITS & astronomical data products
+*.fits
+*.evt
+*.evn
+*.pha
+*.spec
+*.lc
+*.rsp
+*.rmf
+*.arf
+*.orb
+
+# Archives
+*.tar
+*.tar.gz
+*.zip

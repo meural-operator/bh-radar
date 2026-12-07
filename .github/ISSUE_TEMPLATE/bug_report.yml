@@ -1,0 +1,57 @@
+name: Bug Report
+description: Report a bug, numerical discrepancy, OGIP ingestion error, or CLI issue in bh-radar
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thank you for reporting an issue in `bh-radar`. Please share reproducible details below.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component / Module
+      options:
+        - OGIP FITS ingestion (`ingest` — EVN / PHA / RMF / RSP / ARF)
+        - Fourier timing & dual-unit cospectrum (`timing`)
+        - Multi-Lorentzian QPO decomposition (`lorentzian`)
+        - Cross-unit Fourier lag tomography (`lags`)
+        - Broadband forward-folding spectroscopy (`spectrum`)
+        - Pulse-phase cyclotron spectroscopy (`phase_spec`)
+        - Compact-object classifier (`classifier`)
+        - CLI / build / installation
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: "`bh-radar --version` & Rust version"
+      placeholder: "e.g., bh-radar 0.1.0, rustc 1.88.0"
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating System
+      placeholder: "e.g., Ubuntu 24.04 x86_64, macOS 15 arm64, Windows 11"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the observed behavior vs. expected behavior (or XSPEC/SciPy comparison).
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproducible command / ObsID / FITS details
+      render: bash
+      placeholder: "bh-radar analyze --name ... --laxpc-evn ... --laxpc-spec ... --laxpc-rmf ..."
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Command output / error logs
+      render: text

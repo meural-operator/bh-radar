@@ -1,0 +1,36 @@
+{
+  "title": "bh-radar: Autonomous Pure-Rust Broadband (0.3-150 keV) AstroSat Compact-Object Spectral-Timing and Spectroscopy Engine",
+  "version": "0.1.0",
+  "upload_type": "software",
+  "license": "MIT",
+  "description": "Autonomous, pure-Rust broadband (0.3-150 keV) black-hole spectral-timing, deadtime-free dual-unit cospectrum, symmetrized cross-unit Fourier lag tomography, strictly nested relativistic Compton reflection, and pulse-phase cyclotron spectroscopy engine for ISRO AstroSat.",
+  "creators": [
+    {
+      "name": "meural-operator"
+    }
+  ],
+  "keywords": [
+    "AstroSat",
+    "black hole",
+    "X-ray binaries",
+    "QPO",
+    "Fourier lags",
+    "cyclotron line",
+    "LAXPC",
+    "CZTI",
+    "SXT",
+    "Rust"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/meural-operator/bh-radar",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/meural-operator/astrosat-rs",
+      "relation": "isDerivedFrom",
+      "scheme": "url"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+[package]
+name = "bh-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme.workspace = true
+description = "Autonomous broadband (0.3-150 keV) AstroSat spectral-timing, QPO, cross-unit lag tomography, relativistic reflection, and pulse-phase cyclotron spectroscopy engine"
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+astrosat-fits.workspace = true
+rayon.workspace = true
+anyhow.workspace = true
+serde.workspace = true
+rustfft.workspace = true
+num-complex.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

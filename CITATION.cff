@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use bh-radar in academic research or X-ray spectral-timing pipelines, please cite it using this metadata."
+title: "bh-radar"
+version: "0.1.0"
+date-released: "2026-12-07"
+type: software
+license:
+  - MIT
+  - Apache-2.0
+repository-code: "https://github.com/meural-operator/bh-radar"
+url: "https://github.com/meural-operator/bh-radar"
+abstract: >-
+  Autonomous, pure-Rust broadband (0.3-150 keV) spectral-timing, deadtime-free
+  dual-unit cospectrum, symmetrized cross-unit Fourier lag tomography, strictly
+  nested relativistic Compton reflection, pulse-phase cyclotron spectroscopy,
+  and compact-object classification engine for ISRO AstroSat (SXT, LAXPC, CZTI).
+keywords:
+  - astrosat
+  - black-hole
+  - x-ray-astronomy
+  - qpo
+  - fourier-lags
+  - cyclotron-line
+  - spectroscopy
+  - rust
+authors:
+  # TODO: replace with full given-names / family-names / orcid before JOSS / Zenodo DOI minting
+  - name: "meural-operator"

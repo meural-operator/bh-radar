@@ -1,0 +1,30 @@
+name: Feature Request
+description: Propose a spectral model, timing estimator, instrument response support, or CLI enhancement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Spectral models (reflection, Comptonization, absorption)
+        - Fourier timing / QPO / lag tomography
+        - Pulse-phase spectroscopy / ephemeris
+        - SXT / LAXPC / CZTI / XPoSat telemetry support
+        - Autonomous classification & advisories
+        - CLI / verification / documentation
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Scientific use case or workflow gap
+      description: What astrophysical diagnostic, AstroSat observation mode, or radiative-transfer model does this enable?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed mathematical / CLI / API design
+      description: Suggested equations, flags, API signatures, or peer-reviewed literature references.

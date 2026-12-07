@@ -1,0 +1,39 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/bh-core",
+    "crates/bh-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+license = "MIT OR Apache-2.0"
+authors = ["meural-operator"]
+repository = "https://github.com/meural-operator/bh-radar"
+homepage = "https://github.com/meural-operator/bh-radar#readme"
+readme = "README.md"
+keywords = ["astronomy", "astrosat", "black-hole", "x-ray", "spectroscopy"]
+categories = ["science", "command-line-utilities"]
+
+[workspace.dependencies]
+astrosat-fits = { git = "https://github.com/meural-operator/astrosat-rs.git", rev = "79d68529fbcd0648a720bc62707bfd3c20b75b8d" }
+
+bh-core = { path = "crates/bh-core" }
+
+rayon = "1.10"
+anyhow = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+clap = { version = "4.5", features = ["derive"] }
+rustfft = "6.2"
+num-complex = "0.4"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+tempfile = "3.14"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
