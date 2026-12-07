@@ -10,17 +10,17 @@
 
 ---
 
-## Why `bh-radar`?
+## Overview
 
-Turning raw ISRO **AstroSat** event lists and OGIP spectra into verified physical diagnostics for rapidly evolving black-hole transients and accreting pulsars traditionally requires stitching together legacy single-threaded tools (`HEASoft`, `XSPEC`, `LaxpcSoft`, custom Python scripts), bespoke electronic deadtime corrections, and hours of interactive fitting per observation.
+Analyzing ISRO **AstroSat** event lists and OGIP spectra for evolving black-hole transients and accreting pulsars typically involves chaining separate legacy tools (`HEASoft`, `XSPEC`, `LaxpcSoft`, and custom timing scripts) with manual deadtime corrections and instrument-specific workflows.
 
-`bh-radar` unifies the entire scientific workflow into a **single ~3.7 MB standalone pure-Rust binary** built atop the zero-copy [`astrosat-fits`](https://github.com/meural-operator/astrosat-rs) engine — linked solely against standard system libraries (`libc`, `libm`, `libgcc_s`) with **zero C, C++, Fortran, CFITSIO, HEASoft, or XSPEC dependencies**:
+`bh-radar` implements multi-unit timing, cross-unit Fourier lag tomography, broadband OGIP forward-folding spectroscopy, and phase-resolved cyclotron analysis in a **standalone ~3.7 MB Rust binary** built on [`astrosat-fits`](https://github.com/meural-operator/astrosat-rs), linked only against standard system libraries (`libc`, `libm`, `libgcc_s`) with no C, C++, Fortran, CFITSIO, HEASoft, or XSPEC dependencies:
 
 - **Deadtime-Free Dual-Unit Cospectra:** Pairs sub-band thinned Zhang et al. (1995) single-unit deadtime noise modeling ($\tau_d = 43\ \mu\text{s}$) with Bachetti et al. (2015) `LAXPC10 × LAXPC20` cross-detector cospectra, suppressing high-frequency white-noise bias by **587×–1,630×** while propagating empirical baseline uncertainty to report honest `3σ` RMS upper limits on faint/null sources.
 - **Symmetrized Cross-Unit Fourier Lag Tomography:** Computes efficiency-normalized symmetrized cross-unit lags $\frac{1}{2}(\langle S_1 H_2^*\rangle / \bar{N}_{1S}\bar{N}_{2H} + \langle S_2 H_1^*\rangle / \bar{N}_{2S}\bar{N}_{1H})$ with deadtime-free dual-unit Vaughan–Nowak intrinsic coherence $\gamma_{\mathrm{int}}^2$, cancelling **both** intra-detector deadtime crosstalk **and** inter-unit electronics clock skew identically (`< 0.0001 ms` residual), alongside orbit-by-orbit QPO centroid tracking and exact Stella–Vietri Kerr Lense–Thirring precession inversion.
 - **Tri-Instrument `0.3–150 keV` OGIP Forward-Folding:** Simultaneously forward-folds **SXT** (`.rmf` + `.arf`, `0.3–7 keV`), **LAXPC** (`3–50 keV`), and **CZTI** (`25–150 keV`) through sparse compressed redistribution matrices using Jacobi-equilibrated Levenberg–Marquardt optimization with exact inverse-Hessian `1σ` covariance errors and free inter-instrument cross-normalizations.
-- **Strictly Nested Relativistic Reflection & Pulse-Phase Cyclotron Discovery:** Evaluates first-principles Klein–Nishina semi-infinite slab Compton reflection + redshifted asymmetric Fe Kα strictly nested over non-reflection black-hole continuums, and executes blind 3-stage $(f_0, \dot{f})$ orbital-Doppler ephemeris refinement + 5-bin pulse-phase-resolved `highecut × gabs` cyclotron resonance (CRSF) spectroscopy with exact 3-dof F-test significance.
-- **Autonomous Classification at Workstation Speed:** Processes **47.8 million real archival AstroSat photons** across five distinct compact-object classes (six processing configurations) in **26.7 seconds** with **6/6 (100%) autonomous physical classification accuracy** and zero per-target spectral model overrides.
+- **Strictly Nested Relativistic Reflection & Pulse-Phase Cyclotron Spectroscopy:** Evaluates Klein–Nishina semi-infinite slab Compton reflection + redshifted asymmetric Fe Kα strictly nested over non-reflection continuums (reporting full `1σ` covariance uncertainties and `>4 keV` degeneracies transparently), alongside 3-stage $(f_0, \dot{f})$ orbital-Doppler ephemeris refinement and 5-bin pulse-phase-resolved `highecut × gabs` cyclotron resonance (CRSF) spectroscopy with exact 3-dof F-test significance.
+- **Automated Multi-Target Processing:** Processes **47.8 million archival AstroSat photons** across five compact-object classes (six processing configurations) in **26.7 seconds** on a single workstation with **6/6 automated classification agreement** and no per-target spectral model overrides.
 
 ---
 
@@ -113,7 +113,7 @@ bh-radar catalog --data-root ./data --output-dir ./results --json
 
 `bh-radar` was validated end-to-end on **47.8 million real archival ISRO AstroSat photons** spanning **five astrophysical compact-object classes** (six processing configurations), completing the full catalog in **26.7 seconds** on a single workstation with **6/6 (100%) autonomous physical classification accuracy**. See the full [**Technical Report**](docs/technical_report.md) for complete derivations, all six 300-DPI figures, and limitations.
 
-### 1. Headline Flight-Validation Scorecard
+### 1. Archival Flight Validation Summary
 
 | Target (AstroSat ObsID) | Real Telemetry & Coverage | Autonomous Classification (Conf.) | Key Timing, Tomography & Phase-Resolved Result | Broadband Spectral Fit & Reference Parity | Wall-Clock |
 | :--- | :--- | :--- | :--- | :--- | :---: |
@@ -134,7 +134,7 @@ bh-radar catalog --data-root ./data --output-dir ./results --json
 | **Cen X–3 Falling-Wing CRSF (`φ = 0.8–1.0`)** | $E_{\mathrm{cyc}}$ & exact 3-dof F-test | `27.54 ± 0.78 keV`, $F = 34.64$ (`7.18σ`) | `~28–30 keV` descent CRSF (Suchy+08, Tomar+21); SciPy F-test | **`< 10⁻¹⁴ σ`** F-test parity |
 | **Tri-Instrument SXT Benchmark (`0.7–120 keV`)** | $N_{\mathrm{H}}$ & $kT_{\mathrm{in}}$ `1σ` covariance | `2.40 ± 0.02 × 10²²`, `0.89 ± 0.01 keV` | LAXPC+CZTI only: `1.92 ± 1.10 × 10²²`, `0.92 ± 0.05 keV` | **`57.6×`** tighter $N_{\mathrm{H}}$, **`4.8×`** tighter $kT_{\mathrm{in}}$ |
 
-### 3. Showcase Flight Figures
+### 3. Selected Validation Figures
 
 | Deadtime-Free Cospectrum & 10-Hour QPO Drift (`Swift J1658`) | Corona Lag Tomography & Intrinsic Coherence (`Swift J1658`) |
 | :---: | :---: |
@@ -145,7 +145,7 @@ bh-radar catalog --data-root ./data --output-dir ./results --json
 | <img src="assets/bh_fig3_broadband_spectra_3_150kev.png" alt="Joint 4-150 keV LAXPC + CZTI Broadband Spectroscopy Across Four Compact-Object Regimes" width="100%"> | <img src="assets/bh_fig6_advanced_spectroscopy_sxt_phase.png" alt="Cen X-3 Pulse-Phase Cyclotron Discovery, GX 339-4 Relativistic Reflection Decomposition, and Tri-Instrument SXT Fusion" width="100%"> |
 
 > [!TIP]
-> Read the full [**Technical Report**](docs/technical_report.md) for all six publication-grade figures (including cross-target compact-object classification and throughput benchmarks), full mathematical derivations (`Eq. 1–9`), GTI-by-GTI tables, and physical scope boundaries.
+> Read the full [**Technical Report**](docs/technical_report.md) for all six validation figures (including cross-target compact-object classification and throughput benchmarks), full mathematical derivations (`Eq. 1–9`), GTI-by-GTI tables, and physical scope boundaries.
 
 ---
 
