@@ -8,6 +8,12 @@
   <strong>Autonomous, pure-Rust broadband (0.3–150 keV) black-hole spectral-timing, deadtime-free cross-unit lag tomography, relativistic reflection, and pulse-phase cyclotron spectroscopy engine for ISRO AstroSat.</strong>
 </p>
 
+<p align="center">
+  <a href="https://doi.org/10.5281/zenodo.25067493"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25067493.svg" alt="DOI"></a>
+  <a href="https://github.com/meural-operator/bh-radar/actions/workflows/ci.yml"><img src="https://github.com/meural-operator/bh-radar/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE-MIT"><img src="https://img.shields.io/badge/license-MIT%20%2F%20Apache--2.0-blue.svg" alt="License: MIT OR Apache-2.0"></a>
+</p>
+
 ---
 
 ## Overview
@@ -205,6 +211,24 @@ python3 verification/verify_bh_independent.py \
 ## Acknowledgments
 
 This project builds upon public observations, calibration data, and OGIP standards from the **Indian Space Research Organisation (ISRO)** AstroSat mission, the **Indian Space Science Data Centre (ISSDC)**, the **TIFR LAXPC instrument team**, the **CZTI Payload Operations Centre** (IUCAA, TIFR, PRL, VSSC), the **TIFR SXT team**, **NASA HEASARC** OGIP FITS specifications, and the foundational pure-Rust FITS engine in [`astrosat-rs`](https://github.com/meural-operator/astrosat-rs).
+
+---
+
+## Citation
+
+If you use `bh-radar` in academic work or X-ray spectral-timing pipelines, please cite it using [CITATION.cff](CITATION.cff) or the Zenodo archival record (Concept DOI [`10.5281/zenodo.25067493`](https://doi.org/10.5281/zenodo.25067493); `v0.1.1` DOI [`10.5281/zenodo.25067494`](https://doi.org/10.5281/zenodo.25067494)):
+
+```bibtex
+@software{musale2026bhradar,
+  author       = {Musale, Ashish Madhukar},
+  title        = {bh-radar: Autonomous Pure-Rust Broadband (0.3-150 keV) AstroSat Compact-Object Spectral-Timing and Spectroscopy Engine},
+  year         = 2026,
+  publisher    = {Zenodo},
+  version      = {v0.1.1},
+  doi          = {10.5281/zenodo.25067493},
+  url          = {https://doi.org/10.5281/zenodo.25067493}
+}
+```
 
 ---
 
