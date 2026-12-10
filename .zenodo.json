@@ -1,6 +1,6 @@
 {
   "title": "bh-radar: Autonomous Pure-Rust Broadband (0.3-150 keV) AstroSat Compact-Object Spectral-Timing and Spectroscopy Engine",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "upload_type": "software",
   "license": "MIT",
   "description": "Autonomous, pure-Rust broadband (0.3-150 keV) black-hole spectral-timing, deadtime-free dual-unit cospectrum, symmetrized cross-unit Fourier lag tomography, strictly nested relativistic Compton reflection, and pulse-phase cyclotron spectroscopy engine for ISRO AstroSat.",
