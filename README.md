@@ -220,7 +220,7 @@ If you use `bh-radar` in academic work or X-ray spectral-timing pipelines, pleas
 
 ```bibtex
 @software{musale2026bhradar,
-  author       = {Musale, Ashish Madhukar},
+  author       = {Musale, Ashish},
   title        = {bh-radar: Autonomous Pure-Rust Broadband (0.3-150 keV) AstroSat Compact-Object Spectral-Timing and Spectroscopy Engine},
   year         = 2026,
   publisher    = {Zenodo},

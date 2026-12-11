@@ -6,7 +6,7 @@
   "description": "Autonomous, pure-Rust broadband (0.3-150 keV) black-hole spectral-timing, deadtime-free dual-unit cospectrum, symmetrized cross-unit Fourier lag tomography, strictly nested relativistic Compton reflection, and pulse-phase cyclotron spectroscopy engine for ISRO AstroSat.",
   "creators": [
     {
-      "name": "Musale, Ashish Madhukar",
+      "name": "Musale, Ashish",
       "affiliation": "Defence Institute of Advanced Technology (DIAT), Pune",
       "orcid": "0009-0007-4408-7688"
     }
